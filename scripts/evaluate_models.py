@@ -18,8 +18,22 @@ import os
 from pathlib import Path
 import time
 
-os.environ.setdefault("HF_HOME", r"D:\hf_cache")
-os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+def _configure_hf_env() -> None:
+    """Respect optional cross-platform HF_HOME / HF_ENDPOINT env vars without hardcoding paths or mirrors."""
+    hf_home = os.environ.get("HF_HOME", "").strip()
+    if hf_home:
+        os.environ["HF_HOME"] = str(Path(hf_home).expanduser())
+    else:
+        os.environ.pop("HF_HOME", None)
+
+    hf_endpoint = os.environ.get("HF_ENDPOINT", "").strip()
+    if hf_endpoint:
+        os.environ["HF_ENDPOINT"] = hf_endpoint
+    else:
+        os.environ.pop("HF_ENDPOINT", None)
+
+
+_configure_hf_env()
 
 import matplotlib
 matplotlib.use("Agg")

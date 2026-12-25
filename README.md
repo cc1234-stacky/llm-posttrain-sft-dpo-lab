@@ -51,6 +51,7 @@
 
 ```text
 llm-posttrain-sft-dpo-lab/
+├── LICENSE                               # MIT 开源许可证
 ├── data/                                 # 按 topic 切分去重的 JSONL 数据集（SFT / DPO / 同分布改写评测集）
 ├── scripts/
 │   ├── build_dataset.py                  # 按 topic 切分生成与 prompt/response/topic 重叠校验
@@ -67,9 +68,15 @@ llm-posttrain-sft-dpo-lab/
 # 单元校验（prompt/response/topic 三类重叠检查、Rubric 边界、DPO 梯度有限差分、PPO 裁剪、GAE）
 pytest tests/test_pipeline.py -v
 
-# 全流程复现（需 CUDA GPU 与 HF_HOME=D:\hf_cache / HF_ENDPOINT=https://hf-mirror.com）
+# 全流程复现（需 CUDA GPU；缓存目录与镜像端点完全由可选环境变量控制，跨平台默认使用 Hugging Face 标准路径 ~/.cache/huggingface 与官方端点）
+# 可选示例（Linux/macOS）：export HF_HOME=~/.cache/huggingface HF_ENDPOINT=https://hf-mirror.com
+# 可选示例（Windows PowerShell）：$env:HF_HOME="~/.cache/huggingface"; $env:HF_ENDPOINT="https://hf-mirror.com"
 python scripts/build_dataset.py
 python scripts/train_sft.py
 python scripts/train_dpo.py
 python scripts/evaluate_models.py
 ```
+
+## 5. License
+
+本项目采用 [MIT License](./LICENSE) 开源许可。

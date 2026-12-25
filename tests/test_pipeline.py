@@ -157,3 +157,14 @@ def test_ppo_clip_and_gae_numerics() -> None:
     assert abs(advs[2] - (1.0 - 0.8)) < 1e-9
     expected_1 = (0.0 + gamma * 0.8 - 0.5) + gamma * lam * advs[2]
     assert abs(advs[1] - expected_1) < 1e-9
+
+
+def test_license_and_cross_platform_hf_env() -> None:
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert "MIT License" in license_text
+
+    for script_name in ("train_sft.py", "train_dpo.py", "evaluate_models.py"):
+        src = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
+        assert "D:\\hf_cache" not in src
+        assert "hf-mirror.com" not in src
+        assert "HF_HOME" in src and "HF_ENDPOINT" in src

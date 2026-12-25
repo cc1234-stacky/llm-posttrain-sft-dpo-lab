@@ -1,0 +1,35 @@
+# Local virtual environments (~5 GB)
+venv/
+.venv/
+.venv-train/
+.venv*/
+
+# Heavy model checkpoints & adapters (~1 GB); keep lightweight reports/metrics/plots tracked
+outputs/sft_ckpt/
+outputs/dpo_ckpt/
+outputs/sft_lora/
+outputs/dpo_lora/
+outputs/sft_merged/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Logs / temporary files
+*.log
+.DS_Store
+Thumbs.db

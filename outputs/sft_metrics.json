@@ -1,0 +1,79 @@
+{
+  "stage": "SFT",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "train_samples": 116,
+  "val_samples": 24,
+  "epochs": 3,
+  "lr": 0.0002,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "train_loss_final": 2.0781,
+  "eval_loss_final": 1.30323,
+  "runtime_s": 318.45,
+  "peak_vram_gb": 1.82,
+  "train_loss_history": [
+    {
+      "step": 5,
+      "epoch": 0.345,
+      "loss": 4.32947
+    },
+    {
+      "step": 10,
+      "epoch": 0.69,
+      "loss": 3.19345
+    },
+    {
+      "step": 15,
+      "epoch": 1.0,
+      "loss": 2.44155
+    },
+    {
+      "step": 20,
+      "epoch": 1.345,
+      "loss": 2.02409
+    },
+    {
+      "step": 25,
+      "epoch": 1.69,
+      "loss": 1.63892
+    },
+    {
+      "step": 30,
+      "epoch": 2.0,
+      "loss": 1.53866
+    },
+    {
+      "step": 35,
+      "epoch": 2.345,
+      "loss": 1.225
+    },
+    {
+      "step": 40,
+      "epoch": 2.69,
+      "loss": 1.15716
+    },
+    {
+      "step": 45,
+      "epoch": 3.0,
+      "loss": 1.15459
+    }
+  ],
+  "eval_loss_history": [
+    {
+      "step": 15,
+      "epoch": 1.0,
+      "eval_loss": 2.16225
+    },
+    {
+      "step": 30,
+      "epoch": 2.0,
+      "eval_loss": 1.47533
+    },
+    {
+      "step": 45,
+      "epoch": 3.0,
+      "eval_loss": 1.30323
+    }
+  ]
+}

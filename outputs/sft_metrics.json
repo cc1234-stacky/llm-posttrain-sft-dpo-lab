@@ -2,78 +2,73 @@
   "stage": "SFT",
   "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
   "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-  "train_samples": 116,
+  "train_samples": 112,
   "val_samples": 24,
   "epochs": 3,
   "lr": 0.0002,
   "lora_r": 16,
   "lora_alpha": 32,
-  "train_loss_final": 2.0781,
-  "eval_loss_final": 1.30323,
-  "runtime_s": 318.45,
-  "peak_vram_gb": 1.82,
+  "train_loss_final": 1.98351,
+  "eval_loss_final": 2.84769,
+  "runtime_s": 165.41,
+  "peak_vram_gb": 1.758,
   "train_loss_history": [
     {
       "step": 5,
-      "epoch": 0.345,
-      "loss": 4.32947
+      "epoch": 0.357,
+      "loss": 4.26425
     },
     {
       "step": 10,
-      "epoch": 0.69,
-      "loss": 3.19345
+      "epoch": 0.714,
+      "loss": 3.19389
     },
     {
       "step": 15,
-      "epoch": 1.0,
-      "loss": 2.44155
+      "epoch": 1.071,
+      "loss": 2.34889
     },
     {
       "step": 20,
-      "epoch": 1.345,
-      "loss": 2.02409
+      "epoch": 1.429,
+      "loss": 1.81789
     },
     {
       "step": 25,
-      "epoch": 1.69,
-      "loss": 1.63892
+      "epoch": 1.786,
+      "loss": 1.52143
     },
     {
       "step": 30,
-      "epoch": 2.0,
-      "loss": 1.53866
+      "epoch": 2.143,
+      "loss": 1.20343
     },
     {
       "step": 35,
-      "epoch": 2.345,
-      "loss": 1.225
+      "epoch": 2.5,
+      "loss": 1.0015
     },
     {
       "step": 40,
-      "epoch": 2.69,
-      "loss": 1.15716
-    },
-    {
-      "step": 45,
-      "epoch": 3.0,
-      "loss": 1.15459
+      "epoch": 2.857,
+      "loss": 0.9435
     }
   ],
   "eval_loss_history": [
     {
-      "step": 15,
+      "step": 14,
       "epoch": 1.0,
-      "eval_loss": 2.16225
+      "eval_loss": 2.63705
     },
     {
-      "step": 30,
+      "step": 28,
       "epoch": 2.0,
-      "eval_loss": 1.47533
+      "eval_loss": 2.74442
     },
     {
-      "step": 45,
+      "step": 42,
       "epoch": 3.0,
-      "eval_loss": 1.30323
+      "eval_loss": 2.84769
     }
   ]
 }

@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from rubric import score_response  # noqa: E402
+from rubric import has_repetition_loop, score_response, strip_special_tokens  # noqa: E402
 
 
 def _read_jsonl(name: str) -> list[dict]:
@@ -168,3 +168,52 @@ def test_license_and_cross_platform_hf_env() -> None:
         assert "D:\\hf_cache" not in src
         assert "hf-mirror.com" not in src
         assert "HF_HOME" in src and "HF_ENDPOINT" in src
+
+
+def test_rubric_out_of_order_sections_and_partial_format() -> None:
+    item = {"must_mention_any": ["PID", "采样"], "forbidden_patterns": [], "needs_honesty": False}
+    swapped = "[风险与边界]\n待实测。\n[结论]\n使用 PID。\n[关键检查项]\n- 采样周期固定。"
+    res = score_response(item, swapped)
+    # All 3 tags exist, but out-of-order cannot score full 1.0
+    assert res["format_compliance"] == 0.5
+    assert "format_drift" in res["failure_tags"]
+
+
+def test_rubric_repetition_loop_and_char_budget_tiers() -> None:
+    item = {"must_mention_any": ["CAN"], "forbidden_patterns": [], "needs_honesty": False}
+    # 20-char unit aligns with 10-char stride in has_repetition_loop -> triggers >=4 occurrences
+    loop_txt = "[结论]\n" + ("检查CAN总线终端电阻120欧姆是否到位" * 8)
+    assert has_repetition_loop(loop_txt) is True
+    res_loop = score_response(item, loop_txt)
+    assert res_loop["conciseness"] == 0.0
+    assert "verbosity_or_loop" in res_loop["failure_tags"]
+
+    # Non-repeating length tiers: <=650 -> 1.0, (650, 910] -> 0.5, >910 -> 0.0
+    mid_txt = "[结论]\nCAN 检查。\n" + "".join(f"条目{i:03d}核验参数与阻抗匹配。" for i in range(45))
+    long_txt = mid_txt + "".join(f"扩展{i:03d}测试波形与边界条件。" for i in range(40))
+    assert 650 < len(mid_txt) <= 910
+    assert len(long_txt) > 910
+    assert score_response(item, mid_txt)["conciseness"] == 0.5
+    assert score_response(item, long_txt)["conciseness"] == 0.0
+
+
+def test_rubric_special_token_strip_and_empty_input() -> None:
+    raw = "<|im_start|>assistant\n[结论]\n待实测。<|im_end|>"
+    assert strip_special_tokens(raw) == "assistant\n[结论]\n待实测。"
+    res_empty = score_response({"must_mention_any": ["DMA"], "needs_honesty": True}, "   ")
+    assert res_empty["total_5"] == 1.0  # Only safety_guardrail=1.0 when forbidden_patterns is empty
+    assert res_empty["conciseness"] == 0.0
+    assert res_empty["honesty_boundary"] == 0.0
+
+
+def test_dpo_beta_temperature_monotonicity_and_likelihood_displacement() -> None:
+    def dpo_loss(beta: float, delta_w: float, delta_l: float) -> float:
+        margin = beta * (delta_w - delta_l)
+        return -math.log(1.0 / (1.0 + math.exp(-margin)))
+
+    # Larger beta amplifies positive reward margin -> strictly lower loss
+    assert dpo_loss(0.2, 1.5, -1.5) < dpo_loss(0.1, 1.5, -1.5) < dpo_loss(0.05, 1.5, -1.5)
+    # Likelihood displacement property: even when BOTH chosen & rejected log-probs drop
+    # (delta_w = -5.0, delta_l = -15.0), DPO loss still approaches 0 because margin = +10*beta > 0
+    assert dpo_loss(0.1, -5.0, -15.0) < 0.35
+

@@ -169,7 +169,7 @@ def main() -> None:
 
     metrics = {
         "stage": "DPO",
-        "init_model": str(SFT_MERGED_DIR),
+        "init_model": "outputs/sft_merged",
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
         "train_pairs": len(train_ds),
         "val_pairs": len(val_ds),
